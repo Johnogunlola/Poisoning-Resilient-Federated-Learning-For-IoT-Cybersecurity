@@ -56,7 +56,6 @@ DOI: [10.5281/zenodo.22892175](https://doi.org/10.5281/zenodo.22892175) · *Inte
 
 **Who it is for.** IoT and network-security researchers, practitioners deploying federated IDS on edge devices, and students studying privacy-preserving and adversarially robust machine learning.
 
-**Tech stack.** Python is assumed; the paper does not name a deep-learning framework. The model is an MLP. See [Getting Started](#getting-started).
 
 **Scope.** One dataset (TON_IoT), one poisoning fraction (30%), and one reported setting per defence configuration. The framework is described as a base for wider sweeps over ε, σ, aggregation rule and attacker share.
 
