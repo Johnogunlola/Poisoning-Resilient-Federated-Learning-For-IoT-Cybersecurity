@@ -252,24 +252,7 @@ In this setting, a federated IoT intrusion detector can keep its discriminative 
 
 ---
 
-## Reproducibility Notes
 
-Items to confirm against the code before relying on the numbers in this README.
-
-1. **Baseline accuracy.** The abstract gives 0.997 for the clean baseline, but the body reports 0.9854 ± 0.0116 (mean over rounds 1–10). State which round or statistic the abstract's value refers to.
-2. **AUC claims.** The abstract's "AUC > 0.996" and the conclusion's "AUC ≥ 0.99" match round-10 values. Averaged over rounds 1–10, AUC is ≈ 0.990 (FL + DP) and 0.986 (FL + DP + robust), and Fig. 6 shows AUC below 0.98 in the first rounds.
-3. **ASR definition.** The paper does not define how attack success rate is computed (which samples, which target, which test set). Add the definition and the number of evaluation samples.
-4. **Which run each number comes from.** Fig. 6 shows the FL + DP + GAN + robust run, while the text cites it for baseline and DP trajectories. The round-10 figures quoted for FL + DP resemble that plot. Say whether the FL + DP accuracy rows were measured with or without attack.
-5. **Single run and per-round tests.** The tests pair per-round values from one run; consecutive rounds of the same run are correlated and the metrics plateau. Treat the *p*-values as descriptive and repeat over several seeds. The accuracy gap between FL + DP and FL + DP + Trimmed Mean is only about 0.0025, so the ASR drop, not the accuracy test, is the main evidence for the robust aggregator.
-6. **Missing hyperparameters.** Record the number of clients *K*, clients per round, local epochs, batch size, optimiser and learning rate, MLP layers and units, clipping norm *C*, noise multiplier *z*, δ, accountant settings (sampling rate, steps), trim parameter *b*, Krum's *f*, GAN architecture and training schedule, and whether poisoning is data-level or gradient replacement.
-7. **DP noise placement.** The pseudocode adds 𝒩(0, (zC)²I) to the *batch-mean* gradient. In standard DP-SGD the noise is added to the *sum* of clipped gradients and then divided by the batch size (noise on the mean has standard deviation zC/|B|). Confirm which form the code uses and that the accountant matches it.
-8. **"Client-level" vs per-example DP.** Per-example clipping gives record-level protection. A client-level guarantee (as in DP-FedAvg) clips and noises whole client updates. State which one the reported ε refers to.
-9. **Round order in the figures.** The paper's Figs. 3 and 4 show server aggregation before adversarial injection, while Section III-C describes injection before aggregation. This README follows the text.
-10. **Random seeds.** Record the seeds used for partitioning, initialisation, DP noise and the GAN.
-
----
-# Install dependencies
-pip install -r requirements.txt
 ```
 
 Core dependencies (adjust): `numpy`, `pandas`, `scikit-learn`, `matplotlib`, `scipy` (for the paired tests), and a deep-learning framework of your choice (PyTorch or TensorFlow) plus a Rényi DP accountant.
@@ -312,10 +295,6 @@ Quick sanity check: with 7 benign updates near +1 and 3 poisoned updates near �
 
 ## Repository Structure
 
-> Suggested layout. Adjust to match your repository.
-
-```
-<repo-name>/
 ├── data/
 │   ├── raw/              # TON_IoT files (check the data terms before committing)
 │   └── processed/        # Normalised, label-encoded, device-partitioned client data
