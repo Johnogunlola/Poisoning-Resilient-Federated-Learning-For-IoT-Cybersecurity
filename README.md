@@ -2,6 +2,7 @@
 
 ### Defending federated intrusion detection against GAN-based data poisoning on TON_IoT
 
+![Python](https://img.shields.io/badge/python-3.x-blue)
 ![Topic](https://img.shields.io/badge/topic-Federated%20Learning-orange)
 ![Privacy](https://img.shields.io/badge/privacy-DP--SGD-green)
 ![Defence](https://img.shields.io/badge/defence-Trimmed%20Mean%20%7C%20Krum-blue)
