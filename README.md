@@ -294,7 +294,7 @@ Quick sanity check: with 7 benign updates near +1 and 3 poisoned updates near �
 ---
 
 ## Repository Structure
-<Poisoning-Resilient-Federated-Learning-For-IoT-Cybersecurity>/
+<name>/
 ├── data/
 │   ├── raw/              # TON_IoT files (check the data terms before committing)
 │   └── processed/        # Normalised, label-encoded, device-partitioned client data
@@ -309,6 +309,7 @@ Quick sanity check: with 7 benign updates near +1 and 3 poisoned updates near �
 ├── images/               # Figures used in this README
 ├── requirements.txt
 └── README.md
+
 ```
 
 ---
