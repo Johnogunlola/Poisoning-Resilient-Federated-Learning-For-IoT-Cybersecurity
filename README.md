@@ -294,7 +294,10 @@ Quick sanity check: with 7 benign updates near +1 and 3 poisoned updates near �
 ---
 
 ## Repository Structure
-<name>/
+> Suggested layout. Adjust to match your repository.
+
+```
+<repo-name>/
 ├── data/
 │   ├── raw/              # TON_IoT files (check the data terms before committing)
 │   └── processed/        # Normalised, label-encoded, device-partitioned client data
